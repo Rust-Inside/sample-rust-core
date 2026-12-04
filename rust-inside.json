@@ -1,8 +1,7 @@
 {
   "api": "src/api.rs",
-  "backend": "jvm",
+  "backend": "rust",
   "repositories": {
-    "backend": "Rust-Inside/sample-server-sdk",
     "ios": "Rust-Inside/sample-ios-sdk",
     "android": "Rust-Inside/sample-android-sdk",
     "flutter": "Rust-Inside/sample-flutter-sdk",
@@ -10,19 +9,24 @@
   },
   "requiredApi": {
     "backend": [
-      "meResponseJson"
+      "getMe",
+      "report"
     ],
     "ios": [
-      "AccountClient.getMe"
+      "getMe",
+      "report"
     ],
     "android": [
-      "AccountClient.getMe"
+      "getMe",
+      "report"
     ],
     "flutter": [
-      "AccountClient.getMe"
+      "getMe",
+      "report"
     ],
     "web": [
-      "AccountClient.getMe"
+      "getMe",
+      "report"
     ]
   }
 }

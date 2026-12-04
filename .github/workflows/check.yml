@@ -1,21 +1,31 @@
-name: Check sample Rust core
-
-on:
-  pull_request:
-  push:
-    branches: [main]
-
+name: Check sample Rust service
+on: [push, pull_request]
 permissions:
   contents: read
-
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
+          path: service
           persist-credentials: false
-      - name: Install stable Rust
-        run: rustup toolchain install stable --profile minimal
-      - name: Run tests
-        run: cargo +stable test --locked
+      - uses: actions/checkout@v6
+        with:
+          repository: Rust-Inside/rust-inside
+          ref: b1a9f6411299f89bfce66ce048cc7f81956399a1
+          path: tools
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check generated routes, run Rust tests and exercise the HTTP server
+        working-directory: service
+        run: |
+          node ../tools/scripts/sdk/generate-rpc.mjs rust-inside.json "$RUNNER_TEMP/generated"
+          diff -u src/generated/routes.rs "$RUNNER_TEMP/generated/routes.rs"
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+          python3 scripts/check-http.py target/debug/sample-rust-core
