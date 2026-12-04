@@ -6,7 +6,7 @@ on:
         description: Package version (X.Y.Z)
         type: string
         required: true
-        default: '0.3.0'
+        default: '0.4.0'
       dry_run:
         description: Build and validate artifacts without publishing
         type: boolean
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   release:
-    uses: Rust-Inside/rust-inside/.github/workflows/release-rpc.yml@c564feab84780e993b858a79b00cb210f4b76789
+    uses: Rust-Inside/rust-inside/.github/workflows/release-rpc.yml@d0dd000209d99fd12e1fe47a28f4047884d81543
     with:
       version: ${{ inputs.version }}
       dry_run: ${{ inputs.dry_run }}

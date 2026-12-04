@@ -2,9 +2,9 @@
 
 [한국어](README.ko.md)
 
-The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.3.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
+The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.4.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
 
-The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/c564feab84780e993b858a79b00cb210f4b76789/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Run the shared-rule sample from main.
+The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/d0dd000209d99fd12e1fe47a28f4047884d81543/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Each SDK bundles the compiled rule as `canReport`.
 
 ## Run the server
 
@@ -36,7 +36,7 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
 
 Define operations in `src/api.rs`, authentication in `src/main.rs` and storage in `src/storage.rs`.
 
-After an API change, run `scripts/sdk/generate-rpc.mjs` from the Rust Inside revision pinned in CI, passing `rust-inside.json` and an empty output directory. Copy `routes.rs` to `src/generated/routes.rs`. CI checks for stale routes and tests HTTP responses, authentication and storage. [CI workflow](.github/workflows/check.yml)
+To regenerate the SDK locally, install the target with `rustup target add wasm32-unknown-unknown`. After an API change, run `scripts/sdk/generate-rpc.mjs` from the Rust Inside revision pinned in CI, passing `rust-inside.json` and an empty output directory. Copy `routes.rs` to `src/generated/routes.rs`. CI checks for stale routes and tests HTTP responses, authentication and storage. [CI workflow](.github/workflows/check.yml)
 
 ```sh
 cargo test --locked

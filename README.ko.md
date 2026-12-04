@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.3.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
+Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.4.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
 
-앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/c564feab84780e993b858a79b00cb210f4b76789/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. 공유 규칙 예제는 main 브랜치에서 실행하세요.
+앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/d0dd000209d99fd12e1fe47a28f4047884d81543/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. SDK에는 컴파일된 규칙이 들어 있어 `canReport`를 바로 호출할 수 있습니다.
 
 ## 서버 실행
 
@@ -36,7 +36,7 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
 
 API 함수는 `src/api.rs`, 인증은 `src/main.rs`, 저장은 `src/storage.rs`에 작성합니다.
 
-API를 바꾸면 CI에 고정된 Rust Inside 버전의 `scripts/sdk/generate-rpc.mjs`에 `rust-inside.json`과 빈 출력 디렉터리를 넘기세요. 생성된 `routes.rs`를 `src/generated/routes.rs`에 복사합니다. CI는 라우트가 최신인지 확인하고 HTTP 응답, 인증, DB 저장을 검사합니다. [검증 워크플로](.github/workflows/check.yml)
+로컬에서 SDK를 생성하려면 `rustup target add wasm32-unknown-unknown`을 실행하세요. API를 바꾸면 CI에 고정된 Rust Inside 버전의 `scripts/sdk/generate-rpc.mjs`에 `rust-inside.json`과 빈 출력 디렉터리를 넘기세요. 생성된 `routes.rs`를 `src/generated/routes.rs`에 복사합니다. CI는 라우트가 최신인지 확인하고 HTTP 응답, 인증, DB 저장을 검사합니다. [검증 워크플로](.github/workflows/check.yml)
 
 ```sh
 cargo test --locked
