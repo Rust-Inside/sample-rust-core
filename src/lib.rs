@@ -1,4 +1,3 @@
-//! The account service's public profile contract and authenticated SDK client.
+//! HTTP contract and business logic for the sample Rust service.
 pub mod api;
-
-pub use api::server::me_response_json;
+pub mod storage;
