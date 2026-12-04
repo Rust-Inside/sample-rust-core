@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.4.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
+Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.5.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.5.0)
 
-앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/ac73431ada605ddbc7c13f79f47a17b0aad2d1cb/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. SDK에는 컴파일된 규칙이 들어 있어 `canReport`를 바로 호출할 수 있습니다.
+앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/22c1da246cc5cfcbde77439ee079cfae30704dbb/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. SDK에는 컴파일된 규칙이 들어 있어 `canReport`를 바로 호출할 수 있습니다.
 
 ## 서버 실행
 
@@ -45,6 +45,8 @@ REPORT_VIDEO_EXTENSIONS=mp4
 ```
 
 사진은 `jpg`, `jpeg`, `png`, `webp`, 동영상은 `mp4`, `mov` 중에서 선택합니다. 값을 비우면 해당 종류의 첨부가 꺼집니다. 파일 한도는 16 MiB입니다. 서버는 사진을 디코딩하고 동영상의 컨테이너와 영상 트랙을 검사한 뒤, 본인의 신고 접수번호에 원본을 저장합니다.
+
+앱에서는 v0.5.0 SDK의 `uploadPolicy()`로 허용 형식을 조회하고, `uploadAttachment`에 신고 접수번호와 파일을 넘깁니다.
 
 인증된 `GET /v1/upload-policy`가 두 목록과 `max_bytes`를 반환합니다. 신고 접수 후 아래처럼 파일을 보낼 수 있습니다. 성공하면 HTTP 201과 `attachment_id`를 받습니다.
 

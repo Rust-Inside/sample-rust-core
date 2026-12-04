@@ -2,9 +2,9 @@
 
 [한국어](README.ko.md)
 
-The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.4.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
+The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.5.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.5.0)
 
-The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/ac73431ada605ddbc7c13f79f47a17b0aad2d1cb/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Each SDK bundles the compiled rule as `canReport`.
+The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/22c1da246cc5cfcbde77439ee079cfae30704dbb/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Each SDK bundles the compiled rule as `canReport`.
 
 ## Run the server
 
@@ -45,6 +45,8 @@ REPORT_VIDEO_EXTENSIONS=mp4
 ```
 
 Choose from `jpg`, `jpeg`, `png`, `webp` for photos and `mp4`, `mov` for videos. An empty list disables that kind of attachment. Each file can be up to 16 MiB. The server decodes images, checks the video container and video track, and stores the original bytes against a report owned by the authenticated user.
+
+Apps can call `uploadPolicy()` on the v0.5.0 SDK for picker settings, then pass the report ID and file to `uploadAttachment`.
 
 Authenticated clients fetch both lists and `max_bytes` from `GET /v1/upload-policy`. After submitting a report, send the file as the body of the following request. Success returns HTTP 201 and an `attachment_id`.
 

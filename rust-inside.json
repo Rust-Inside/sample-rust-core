@@ -15,27 +15,39 @@
     "ios": [
       "getMe",
       "report",
-      "canReport"
+      "canReport",
+      "uploadPolicy",
+      "uploadAttachment"
     ],
     "android": [
       "getMe",
       "report",
-      "canReport"
+      "canReport",
+      "uploadPolicy",
+      "uploadAttachment"
     ],
     "flutter": [
       "getMe",
       "report",
-      "canReport"
+      "canReport",
+      "uploadPolicy",
+      "uploadAttachment"
     ],
     "web": [
       "getMe",
       "report",
-      "canReport"
+      "canReport",
+      "uploadPolicy",
+      "uploadAttachment"
     ]
   },
   "clientPolicy": {
     "package": "report-policy",
     "export": "report_can_report",
     "method": "canReport"
+  },
+  "attachments": {
+    "policyPath": "/v1/upload-policy",
+    "uploadPath": "/v1/reports/{parentId}/attachments"
   }
 }

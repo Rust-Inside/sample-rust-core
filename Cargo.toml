@@ -1,13 +1,13 @@
 [package]
 name = "sample-rust-core"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 license = "MIT"
 
 [dependencies]
 axum = "0.8"
-report-sample-store = { git = "https://github.com/Rust-Inside/rust-inside.git", rev = "ac73431ada605ddbc7c13f79f47a17b0aad2d1cb" }
-rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "ac73431ada605ddbc7c13f79f47a17b0aad2d1cb" }
+report-sample-store = { git = "https://github.com/Rust-Inside/rust-inside.git", rev = "22c1da246cc5cfcbde77439ee079cfae30704dbb" }
+rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "22c1da246cc5cfcbde77439ee079cfae30704dbb" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

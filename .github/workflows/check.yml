@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Rust-Inside/rust-inside
-          ref: ac73431ada605ddbc7c13f79f47a17b0aad2d1cb
+          ref: 22c1da246cc5cfcbde77439ee079cfae30704dbb
           path: tools
           persist-credentials: false
       - uses: actions/setup-node@v6
