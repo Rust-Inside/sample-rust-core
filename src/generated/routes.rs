@@ -134,8 +134,7 @@ async fn call_1(
     let Json(body) = body.map_err(|_| StatusCode::BAD_REQUEST)?;
     let args: Args1 = serde_json::from_value(Value::Object(body)).map_err(|_| StatusCode::BAD_REQUEST)?;
     let result = tokio::task::spawn_blocking(move || sdk_core::api::report(context, args.target_id, args.reason.into()))
-        .await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+        .await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)??;
     Ok(Json(result.into()))
 }
 

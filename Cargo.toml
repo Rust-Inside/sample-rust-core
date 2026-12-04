@@ -6,8 +6,8 @@ license = "MIT"
 
 [dependencies]
 axum = "0.8"
-rusqlite = { version = "0.32", features = ["bundled"] }
-rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "b1a9f6411299f89bfce66ce048cc7f81956399a1" }
+report-sample-store = { git = "https://github.com/Rust-Inside/rust-inside.git", rev = "c564feab84780e993b858a79b00cb210f4b76789" }
+rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "c564feab84780e993b858a79b00cb210f4b76789" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

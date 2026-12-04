@@ -37,12 +37,26 @@ with tempfile.TemporaryDirectory() as directory:
         report = {"target_id": "post-42", "reason": "SPAM"}
         assert request("POST", "/rpc/report", report, "invalid")[0] == 401
         assert request("POST", "/rpc/report", {**report, "reporter_id": "other"})[0] == 400
+        assert request("GET", "/v1/report-feed", credential="invalid")[0] == 401
+        assert request("GET", "/v1/report-feed") == (200, {
+            "viewer_id": 42,
+            "posts": [{"id": "post-42", "author_id": 7}, {"id": "post-own", "author_id": 42}],
+        })
+        assert request("POST", "/rpc/report", {**report, "target_id": "post-own"})[0] == 403
+        assert request("POST", "/rpc/report", {**report, "target_id": "missing"})[0] == 404
+        assert request("POST", "/rpc/report", {**report, "target_id": "post-own", "author_id": 7})[0] == 400
         status, receipt = request("POST", "/rpc/report", report)
         assert status == 200 and receipt["reporter_id"] == "martin"
         with sqlite3.connect(database) as db:
             assert db.execute("SELECT report_id, reporter_id, target_id, reason FROM reports").fetchall() == [
                 (receipt["report_id"], "martin", "post-42", "SPAM")
             ]
+        # The client still holds the previous feed snapshot.
+        with sqlite3.connect(database) as db:
+            db.execute("UPDATE posts SET author_id = 42 WHERE id = 'post-42'")
+        assert request("POST", "/rpc/report", report)[0] == 403
+        with sqlite3.connect(database) as db:
+            assert db.execute("SELECT count(*) FROM reports").fetchone() == (1,)
         print("Verified profile, report, authentication and persistence")
     finally:
         server.terminate()
