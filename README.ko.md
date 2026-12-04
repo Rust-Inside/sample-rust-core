@@ -4,20 +4,27 @@
 
 Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.4.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
 
-앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/d0dd000209d99fd12e1fe47a28f4047884d81543/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. SDK에는 컴파일된 규칙이 들어 있어 `canReport`를 바로 호출할 수 있습니다.
+앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/c1bb08af1a9f884e2289b0e1b6a84546b9102b3c/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. SDK에는 컴파일된 규칙이 들어 있어 `canReport`를 바로 호출할 수 있습니다.
 
 ## 서버 실행
 
-생성된 라우트가 저장소에 있어 Rust 안정 버전으로 바로 빌드할 수 있습니다.
+Rust 안정 버전이 설치된 환경에서 처음 한 번만 설정 파일을 복사하세요.
 
 ```sh
 git clone https://github.com/Rust-Inside/sample-rust-core.git
 cd sample-rust-core
-export SAMPLE_API_TOKEN="$(openssl rand -hex 24)"
+cp .env.example .env
+```
+
+`.env`에 SQLite 파일 주소와 `SAMPLE_API_TOKEN`을 입력하세요. 기본 주소는 `sqlite://./reports.sqlite`입니다. 토큰은 `openssl rand -hex 32`로 만들 수 있습니다. 값을 저장한 뒤 서버를 실행하세요.
+
+```sh
 cargo run --locked
 ```
 
-기본 주소는 `http://127.0.0.1:8080`입니다. 포트나 수신 주소는 `RUST_INSIDE_BIND`로, DB 경로는 `REPORT_DATABASE`로 바꾸세요. 기본 DB는 작업 디렉터리의 `reports.sqlite`입니다. 다른 터미널에 같은 토큰을 설정하면 `martin`으로 호출할 수 있습니다.
+첫 실행이 DB 파일, 테이블, 예제 게시물을 만들고 `http://127.0.0.1:8080`에서 요청을 받습니다. 다시 실행해도 저장된 신고는 유지됩니다. 샘플 토큰 한 개는 사용자 `martin`과 연결됩니다.
+
+다른 터미널에 같은 `SAMPLE_API_TOKEN`을 설정하면 아래 명령으로 확인할 수 있습니다. 주소를 바꾸려면 서버에 `RUST_INSIDE_BIND`를 설정하세요.
 
 ```sh
 curl -fsS -X POST http://127.0.0.1:8080/rpc/getMe -H "Authorization: Bearer $SAMPLE_API_TOKEN"
@@ -34,7 +41,7 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
 
 ## 개발과 릴리스
 
-API 함수는 `src/api.rs`, 인증은 `src/main.rs`, 저장은 `src/storage.rs`에 작성합니다.
+API 함수는 `src/api.rs`, 인증은 `src/server.rs`, 저장은 `src/storage.rs`에 작성합니다.
 
 로컬에서 SDK를 생성하려면 `rustup target add wasm32-unknown-unknown`을 실행하세요. API를 바꾸면 CI에 고정된 Rust Inside 버전의 `scripts/sdk/generate-rpc.mjs`에 `rust-inside.json`과 빈 출력 디렉터리를 넘기세요. 생성된 `routes.rs`를 `src/generated/routes.rs`에 복사합니다. CI는 라우트가 최신인지 확인하고 HTTP 응답, 인증, DB 저장을 검사합니다. [검증 워크플로](.github/workflows/check.yml)
 

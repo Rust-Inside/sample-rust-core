@@ -108,6 +108,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "dotenvy"
+version = "0.15.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
+
+[[package]]
 name = "fallible-iterator"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -388,14 +394,15 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 [[package]]
 name = "report-policy"
 version = "0.1.0"
-source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=d0dd000209d99fd12e1fe47a28f4047884d81543#d0dd000209d99fd12e1fe47a28f4047884d81543"
+source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=c1bb08af1a9f884e2289b0e1b6a84546b9102b3c#c1bb08af1a9f884e2289b0e1b6a84546b9102b3c"
 
 [[package]]
 name = "report-sample-store"
 version = "0.1.0"
-source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=d0dd000209d99fd12e1fe47a28f4047884d81543#d0dd000209d99fd12e1fe47a28f4047884d81543"
+source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=c1bb08af1a9f884e2289b0e1b6a84546b9102b3c#c1bb08af1a9f884e2289b0e1b6a84546b9102b3c"
 dependencies = [
  "axum",
+ "dotenvy",
  "report-policy",
  "rusqlite",
  "serde",
@@ -419,7 +426,7 @@ dependencies = [
 [[package]]
 name = "rust-inside-annotations"
 version = "0.1.0"
-source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=d0dd000209d99fd12e1fe47a28f4047884d81543#d0dd000209d99fd12e1fe47a28f4047884d81543"
+source = "git+https://github.com/Rust-Inside/rust-inside.git?rev=c1bb08af1a9f884e2289b0e1b6a84546b9102b3c#c1bb08af1a9f884e2289b0e1b6a84546b9102b3c"
 
 [[package]]
 name = "rustversion"
