@@ -56,8 +56,10 @@ async fn serve() -> Result<(), Box<dyn std::error::Error>> {
     if token.trim().is_empty() {
         return Err("Set a nonempty SAMPLE_API_TOKEN".into());
     }
+    let media = report_sample_store::media::routes(|user: rpc::Principal| user.0)?;
     storage::initialize()?;
     let app = rpc::router()
+        .merge(media)
         .route("/v1/me", get(legacy_profile))
         .route(
             "/v1/report-feed",

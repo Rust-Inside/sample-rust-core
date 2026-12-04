@@ -4,7 +4,7 @@
 
 The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.4.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.4.0)
 
-The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/c1bb08af1a9f884e2289b0e1b6a84546b9102b3c/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Each SDK bundles the compiled rule as `canReport`.
+The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/ac73431ada605ddbc7c13f79f47a17b0aad2d1cb/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Each SDK bundles the compiled rule as `canReport`.
 
 ## Run the server
 
@@ -34,6 +34,24 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
 ```
 
 `getMe` returns `id`, `handle` and `display_name`. `report` saves the authenticated user as the reporter and returns `report_id`. The v0.2 route `GET /v1/me` uses `displayName`.
+
+## Attach photos and videos to a report
+
+Set the allowed file extensions in the server’s `.env` and restart the server. Clients fetch the policy again before the next upload.
+
+```dotenv
+REPORT_IMAGE_EXTENSIONS=jpg,jpeg,png
+REPORT_VIDEO_EXTENSIONS=mp4
+```
+
+Choose from `jpg`, `jpeg`, `png`, `webp` for photos and `mp4`, `mov` for videos. An empty list disables that kind of attachment. Each file can be up to 16 MiB. The server decodes images, checks the video container and video track, and stores the original bytes against a report owned by the authenticated user.
+
+Authenticated clients fetch both lists and `max_bytes` from `GET /v1/upload-policy`. After submitting a report, send the file as the body of the following request. Success returns HTTP 201 and an `attachment_id`.
+
+```sh
+curl -fsS -H "Authorization: Bearer $SAMPLE_API_TOKEN" -H 'Content-Type: application/octet-stream' \
+  --data-binary @photo.jpg "http://127.0.0.1:8080/v1/reports/$REPORT_ID/attachments?filename=photo.jpg"
+```
 
 ## Install a client
 
