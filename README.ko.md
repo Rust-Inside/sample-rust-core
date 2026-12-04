@@ -4,12 +4,14 @@
 
 Swift·Kotlin·Dart·웹 클라이언트가 이 Rust 서버를 HTTP로 호출합니다. 서버는 로그인한 사용자의 프로필을 반환하고 게시물 신고를 SQLite에 저장합니다. [Rust API](src/api.rs) · [서버 엔트리포인트](src/main.rs) · [v0.3.0 실행 파일과 OpenAPI 명세](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
 
+앱과 서버는 같은 [Rust 신고 규칙](https://github.com/Rust-Inside/rust-inside/blob/c564feab84780e993b858a79b00cb210f4b76789/examples/rust-report/policy/src/lib.rs)을 씁니다. 앱은 `GET /v1/report-feed`에서 받은 ID로 판단합니다. 서버는 신고 시점의 작성자를 SQLite에서 읽어 본인 글이면 HTTP 403, 없는 글이면 404를 반환합니다. 공유 규칙 예제는 main 브랜치에서 실행하세요.
+
 ## 서버 실행
 
 생성된 라우트가 저장소에 있어 Rust 안정 버전으로 바로 빌드할 수 있습니다.
 
 ```sh
-git clone --branch v0.3.0 https://github.com/Rust-Inside/sample-rust-core.git
+git clone https://github.com/Rust-Inside/sample-rust-core.git
 cd sample-rust-core
 export SAMPLE_API_TOKEN="$(openssl rand -hex 24)"
 cargo run --locked

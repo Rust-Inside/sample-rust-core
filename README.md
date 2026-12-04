@@ -4,12 +4,14 @@
 
 The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.3.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
 
+The apps and server share [one Rust report rule](https://github.com/Rust-Inside/rust-inside/blob/c564feab84780e993b858a79b00cb210f4b76789/examples/rust-report/policy/src/lib.rs). Apps check IDs from `GET /v1/report-feed`. The server reads the current author from SQLite and returns HTTP 403 for your own post or 404 for a missing post. Run the shared-rule sample from main.
+
 ## Run the server
 
 Build with stable Rust. The generated routes are in the repository.
 
 ```sh
-git clone --branch v0.3.0 https://github.com/Rust-Inside/sample-rust-core.git
+git clone https://github.com/Rust-Inside/sample-rust-core.git
 cd sample-rust-core
 export SAMPLE_API_TOKEN="$(openssl rand -hex 24)"
 cargo run --locked

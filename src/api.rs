@@ -1,4 +1,5 @@
 pub mod types;
+use axum::http::StatusCode;
 use types::{Me, ReportReason, ReportReceipt, RpcContext};
 
 #[rust_inside::server]
@@ -23,14 +24,14 @@ pub fn report(
     context: RpcContext,
     target_id: String,
     reason: ReportReason,
-) -> Result<ReportReceipt, String> {
+) -> Result<ReportReceipt, StatusCode> {
     let receipt = ReportReceipt {
         report_id: context.request_id,
         reporter_id: context.principal,
         target_id,
         reason,
     };
-    crate::storage::save(&receipt).map_err(|error| error.to_string())?;
+    crate::storage::save(&receipt)?;
     Ok(receipt)
 }
 

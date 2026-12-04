@@ -52,13 +52,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("Set a nonempty SAMPLE_API_TOKEN".into());
     }
     storage::initialize()?;
-    let app =
-        rpc::router()
-            .route("/v1/me", get(legacy_profile))
-            .layer(middleware::from_fn_with_state(
-                format!("Bearer {token}"),
-                authenticate,
-            ));
+    let app = rpc::router()
+        .route("/v1/me", get(legacy_profile))
+        .route(
+            "/v1/report-feed",
+            get(|Extension(user): Extension<rpc::Principal>| report_sample_store::feed(user.0)),
+        )
+        .layer(middleware::from_fn_with_state(
+            format!("Bearer {token}"),
+            authenticate,
+        ));
     let bind = std::env::var("RUST_INSIDE_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
     let listener = tokio::net::TcpListener::bind(bind).await?;
     println!("Listening on {}", listener.local_addr()?);
