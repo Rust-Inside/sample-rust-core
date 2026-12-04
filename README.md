@@ -2,11 +2,11 @@
 
 [한국어](README.ko.md)
 
-One Rust server returns the signed-in user's profile and saves post reports in SQLite. The Swift, Kotlin, Dart and web SDKs call it over HTTP. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.3.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
+The Swift, Kotlin, Dart and web clients use this Rust HTTP server to look up a profile or save a post report in SQLite. [Rust API](src/api.rs) · [Server entry point](src/main.rs) · [v0.3.0 server and OpenAPI contract](https://github.com/Rust-Inside/sample-rust-core/releases/tag/v0.3.0)
 
 ## Run the server
 
-With stable Rust installed, run:
+Build with stable Rust. The generated routes are in the repository.
 
 ```sh
 git clone --branch v0.3.0 https://github.com/Rust-Inside/sample-rust-core.git
@@ -15,7 +15,7 @@ export SAMPLE_API_TOKEN="$(openssl rand -hex 24)"
 cargo run --locked
 ```
 
-The generated routes are included. The server listens on `127.0.0.1:8080` and stores reports in `reports.sqlite`. Override these with `RUST_INSIDE_BIND` and `REPORT_DATABASE`. The sample token authenticates the demo account `martin`. In another terminal, set the same token before calling the server.
+`RUST_INSIDE_BIND` defaults to `127.0.0.1:8080` and `REPORT_DATABASE` to `reports.sqlite` in the working directory. Use the server’s token in a second terminal to call the API as `martin`.
 
 ```sh
 curl -fsS -X POST http://127.0.0.1:8080/rpc/getMe -H "Authorization: Bearer $SAMPLE_API_TOKEN"
@@ -24,7 +24,7 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
   -d '{"target_id":"post-42","reason":"SPAM"}'
 ```
 
-`getMe` returns `id`, `handle` and `display_name`. `report` takes the reporter from the authenticated request, saves the row and returns its `report_id`. The v0.2 client route `GET /v1/me` remains available with its original `displayName` field.
+`getMe` returns `id`, `handle` and `display_name`. `report` saves the authenticated user as the reporter and returns `report_id`. The v0.2 route `GET /v1/me` uses `displayName`.
 
 ## Install a client
 
@@ -32,7 +32,9 @@ curl -fsS http://127.0.0.1:8080/rpc/report \
 
 ## Develop and release
 
-Write public operations in `src/api.rs`, authentication in `src/main.rs` and persistence in `src/storage.rs`. After changing the contract, use the Rust Inside commit pinned in CI to run `scripts/sdk/generate-rpc.mjs` with `rust-inside.json` and an empty output directory. Copy the generated `routes.rs` to `src/generated/routes.rs`. CI compares the two files and checks HTTP responses, authentication and persistence. [CI workflow](.github/workflows/check.yml)
+Define operations in `src/api.rs`, authentication in `src/main.rs` and storage in `src/storage.rs`.
+
+After an API change, run `scripts/sdk/generate-rpc.mjs` from the Rust Inside revision pinned in CI, passing `rust-inside.json` and an empty output directory. Copy `routes.rs` to `src/generated/routes.rs`. CI checks for stale routes and tests HTTP responses, authentication and storage. [CI workflow](.github/workflows/check.yml)
 
 ```sh
 cargo test --locked
@@ -40,4 +42,4 @@ cargo build --locked
 python3 scripts/check-http.py target/debug/sample-rust-core
 ```
 
-Run **Actions → Release sample Rust server and SDKs** for a dry run. The artifact contains the Linux x86-64 executable, OpenAPI contract and four client packages. To publish, select the corresponding version tag and disable `dry_run`. Publishing client packages requires a `RUST_INSIDE_RELEASE_TOKEN` with Contents write access to the destination repositories. [Manifest](rust-inside.json) · [Release workflow](.github/workflows/release.yml) · [MIT](LICENSE)
+In Actions, run "Release sample Rust server and SDKs" to build the Linux x86-64 executable, OpenAPI spec and four SDKs. To publish, select the matching version tag and turn off `dry_run`. Give `RUST_INSIDE_RELEASE_TOKEN` Contents write access to the SDK repositories. [Manifest](rust-inside.json) · [Release workflow](.github/workflows/release.yml) · [MIT](LICENSE)
