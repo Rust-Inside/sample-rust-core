@@ -14,19 +14,28 @@
     ],
     "ios": [
       "getMe",
-      "report"
+      "report",
+      "canReport"
     ],
     "android": [
       "getMe",
-      "report"
+      "report",
+      "canReport"
     ],
     "flutter": [
       "getMe",
-      "report"
+      "report",
+      "canReport"
     ],
     "web": [
       "getMe",
-      "report"
+      "report",
+      "canReport"
     ]
+  },
+  "clientPolicy": {
+    "package": "report-policy",
+    "export": "report_can_report",
+    "method": "canReport"
   }
 }
