@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Rust-Inside/rust-inside
-          ref: d0dd000209d99fd12e1fe47a28f4047884d81543
+          ref: c1bb08af1a9f884e2289b0e1b6a84546b9102b3c
           path: tools
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -29,4 +29,5 @@ jobs:
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
           cargo build --locked
+          python3 ../tools/examples/rust-report/check-startup.py target/debug/sample-rust-core
           python3 scripts/check-http.py target/debug/sample-rust-core

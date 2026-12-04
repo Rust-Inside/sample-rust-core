@@ -6,8 +6,8 @@ license = "MIT"
 
 [dependencies]
 axum = "0.8"
-report-sample-store = { git = "https://github.com/Rust-Inside/rust-inside.git", rev = "d0dd000209d99fd12e1fe47a28f4047884d81543" }
-rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "d0dd000209d99fd12e1fe47a28f4047884d81543" }
+report-sample-store = { git = "https://github.com/Rust-Inside/rust-inside.git", rev = "c1bb08af1a9f884e2289b0e1b6a84546b9102b3c" }
+rust_inside = { package = "rust-inside-annotations", git = "https://github.com/Rust-Inside/rust-inside.git", rev = "c1bb08af1a9f884e2289b0e1b6a84546b9102b3c" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }

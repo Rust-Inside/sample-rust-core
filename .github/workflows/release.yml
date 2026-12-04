@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   release:
-    uses: Rust-Inside/rust-inside/.github/workflows/release-rpc.yml@d0dd000209d99fd12e1fe47a28f4047884d81543
+    uses: Rust-Inside/rust-inside/.github/workflows/release-rpc.yml@c1bb08af1a9f884e2289b0e1b6a84546b9102b3c
     with:
       version: ${{ inputs.version }}
       dry_run: ${{ inputs.dry_run }}
